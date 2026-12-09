@@ -214,15 +214,28 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 $('rsvp').onsubmit=async e=>{e.preventDefault();
  const nombre=$('n').value.trim(),asiste=$('a').value,msg=$('m').value.trim();
  const done=t=>{$('rsvp').style.display='none';$('thanks').style.display='block';$('thMsg').textContent=t};
- if(CFG.formEndpoint){
-  $('sendBtn').textContent='Enviando…';
-  try{const r=await fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre,asistencia:asiste,mensaje:msg})});
-   if(r.ok)return done('Gracias '+nombre+', tu respuesta fue enviada. ¡Nos hace muy felices!');}catch(_){}
+ if(!CFG.formEndpoint){
+  alert('Falta configurar el enlace de Formspree.');
+  return;
+ }
+ $('sendBtn').disabled=true;
+ $('sendBtn').textContent='Enviando…';
+ try{
+  const r=await fetch(CFG.formEndpoint,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({nombre,asistencia:asiste,mensaje:msg})
+  });
+  if(r.ok){
+   return done('Gracias '+nombre+', tu respuesta fue enviada por correo. ¡Nos hace muy felices!');
+  }
+  alert('No se pudo enviar tu confirmación. Inténtalo de nuevo en unos momentos.');
+ }catch(_){
+  alert('Hubo un problema de conexión al enviar tu confirmación. Revisa tu internet e inténtalo de nuevo.');
+ }finally{
+  $('sendBtn').disabled=false;
   $('sendBtn').textContent='Enviar';
  }
- const t=`¡Hola Jorge y Juany! Soy ${nombre}.\n${asiste}.${msg?'\nMensaje: '+msg:''}`;
- window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(t),'_blank');
- done('Gracias '+nombre+'. Se abrió WhatsApp: toca enviar para que tu mensaje nos llegue.');
 };
 /* música (aparece solo si existe musica.mp3) */
 const au=$('aud'),mb=$('mus');
