@@ -224,7 +224,7 @@ $('rsvp').onsubmit=async e=>{e.preventDefault();
   const r=await fetch(CFG.formEndpoint,{
    method:'POST',
    headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({nombre,asistencia:asiste,mensaje:msg})
+   body:JSON.stringify({Nombre:nombre,Asistencia:asiste,Mensaje:msg})
   });
   if(r.ok){
    return done('Gracias '+nombre+', tu respuesta fue enviada por correo. ¡Nos hace muy felices!');
