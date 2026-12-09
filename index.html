@@ -5,7 +5,7 @@
 <title>Jorge & Juany · Nuestra Boda</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6b0f2a">
-<meta property="og:title" content="Jorge & Juany · Nos casamos">
+<meta property="og:title" content="Jorge &amp; Juany · Nos casamos">
 <meta property="og:description" content="Te invitamos a celebrar el 31 de enero de 2027. Abre tu invitación.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ p{font-size:19px;line-height:1.45}
 .d2{transition-delay:.15s}.d3{transition-delay:.3s}
 /* portada */
 .cover{background:linear-gradient(rgba(248,235,238,.2),rgba(248,235,238,.92) 75%),linear-gradient(160deg,#d9a7b3,#f8ebee)}
-.cover .full{font-size:15px;letter-spacing:.15em;text-transform:uppercase}
+.full{font-size:15px;letter-spacing:.15em;text-transform:uppercase}
 .cover .and{font-family:var(--script);font-size:40px;color:var(--oro)}
 .scroll{position:absolute;bottom:18px;font-size:12px;letter-spacing:.3em;color:var(--vino);animation:b 2s infinite}
 @keyframes b{50%{transform:translateY(6px)}}
@@ -82,17 +82,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--oro)}
 /* música */
 #mus{position:sticky;bottom:14px;float:right;margin:-54px 14px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--vino);color:#fff;font-size:20px;z-index:9;cursor:pointer;box-shadow:0 4px 12px #0006;display:none}
 #mus.on{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.amp{height:.8em;aspect-ratio:647/684;width:auto;fill:currentColor;display:inline-block;vertical-align:-.03em;margin:0 .14em}
+.and .amp{height:1em}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ampP" d="M510 94Q510 183 338 269Q376 431 425 506Q472 449 488.0 421.0Q504 393 504 367Q504 351 493.5 344.0Q483 337 454 335V316H639V333Q610 337 595.5 343.5Q581 350 573 366Q548 418 444 541Q474 591 502.5 613.0Q531 635 566 635Q596 635 636 605L647 616Q615 653 585.0 668.5Q555 684 518 684Q443 684 381 605Q304 654 266.5 669.0Q229 684 182 684Q99 684 49.5 641.5Q0 599 0 526Q0 500 9.0 475.5Q18 451 29.0 433.0Q40 415 62.5 395.5Q85 376 100.0 365.0Q115 354 144.0 339.0Q173 324 184.0 318.5Q195 313 224.5 301.0Q254 289 255 288Q255 281 251.5 249.0Q248 217 248 206Q248 115 293.0 57.5Q338 0 408 0Q451 0 480.5 27.0Q510 54 510 94ZM257 321Q182 349 138.0 398.5Q94 448 94 502Q94 557 130.5 594.5Q167 632 222 632Q295 632 362 576Q311 512 257 321ZM334 238Q398 198 419.5 167.5Q441 137 441 89Q441 59 430.5 45.5Q420 32 396 32Q329 32 329 162Q329 200 334 238Z"/></defs></svg>
 <main class="app" id="app">
 
 <section class="cover">
  <p class="sm rv">Nos casamos</p>
  <h1 class="rv d2">Jorge</h1>
- <div class="and rv d2">&amp;</div>
+ <div class="and rv d2"><svg class="amp" viewBox="0 0 647 684" role="img" aria-label="y"><use href="#ampP"/></svg></div>
  <h1 class="rv d3">Juany</h1>
- <p class="cover full rv d3">Jorge Enrique Cachaca Mollo<br>Juany Ely Cuevas Vargas</p>
+ <p class="full rv d3">Jorge Enrique Cachaca Mollo<br>Juany Ely Cuevas Vargas</p>
  <p class="rv d3"><i>31 · enero · 2027</i></p>
  <a class="btn rv d3" href="#fecha" data-go>Ver invitación</a>
  <div class="scroll">DESLIZA ↓</div>
@@ -126,7 +129,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--oro)}
 </section>
 
 <section>
- <div class="pol rv"><div class="ph"><img src="foto.jpg" alt="Jorge y Juany" onerror="this.remove()">J&amp;J</div><p>Jorge &amp; Juany</p></div>
+ <div class="pol rv"><div class="ph"><img src="foto.jpg" alt="Jorge y Juany" onerror="this.remove()">J<svg class="amp" viewBox="0 0 647 684" role="img" aria-label="y"><use href="#ampP"/></svg>J</div><p>Jorge <svg class="amp" viewBox="0 0 647 684" role="img" aria-label="y"><use href="#ampP"/></svg> Juany</p></div>
  <p class="orn rv">❦</p>
  <h2 class="rv">Itinerario</h2>
  <ul class="tl rv d2" id="itin"></ul>
@@ -164,7 +167,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--oro)}
  <p class="orn rv">❦</p>
  <p class="rv">Contamos los días para abrazarte, brindar juntos y vivir el día más feliz de nuestras vidas. ¡Te esperamos!</p>
  <p class="rv"><i>Con todo nuestro amor,</i></p>
- <h2 class="rv">Jorge &amp; Juany</h2>
+ <h2 class="rv">Jorge <svg class="amp" viewBox="0 0 647 684" role="img" aria-label="y"><use href="#ampP"/></svg> Juany</h2>
 </section>
 
 <audio id="aud" src="musica.mp3" loop preload="none"></audio>
